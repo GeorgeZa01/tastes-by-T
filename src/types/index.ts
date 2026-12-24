@@ -9,6 +9,11 @@ export interface Product {
   alt: string;
 }
 
+export interface Photo {
+  src: string;
+  alt: string;
+}
+
 export interface Faq {
   q: string;
   a: string;

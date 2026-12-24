@@ -78,7 +78,8 @@ export function mountCakeScene(canvas: HTMLCanvasElement): () => void {
     y: -1 + ((i * 104729) % 100) / 28,
     spin: 0.2 + ((i * 31) % 10) / 20,
   }));
-  const palette = [tone(0.75, 0.6), tone(0.6, 0.82), tone(0.4, 0.95), tone(0.8, 0.45)];
+  // Rainbow sprinkles: the one place that steps outside the brand hue, on purpose.
+  const palette = [0xff4d6d, 0xff9f1c, 0xffd60a, 0x38b000, 0x00b4d8, 0x7b2cbf, 0xff70a6].map((c) => new THREE.Color(c));
   seeds.forEach((_, i) => sprinkles.setColorAt(i, palette[i % palette.length]));
   scene.add(sprinkles);
   const dummy = new THREE.Object3D();

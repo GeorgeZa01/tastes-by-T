@@ -2,7 +2,8 @@ import Hero from '../components/Hero';
 import Faqs from '../components/Faqs';
 import OrderBand from '../components/OrderBand';
 import Recommendation from '../components/Recommendation';
-import { CATEGORIES, HOME_FAQS } from '../data/categories';
+import Gallery from '../components/Gallery';
+import { CATEGORIES, HOME_FAQS, HOME_GALLERY } from '../data/categories';
 
 const STEPS = [
   ['Pick your treat', 'Browse cakes, bento cakes, cupcakes, party packs and treats.'],
@@ -55,6 +56,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Gallery photos={HOME_GALLERY} heading="Fresh from the Tastes By T kitchen" />
       <Recommendation />
       <Faqs faqs={HOME_FAQS} />
       <OrderBand formLink={CATEGORIES[0].formLink} label="Order your cake" />

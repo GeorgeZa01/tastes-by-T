@@ -153,6 +153,11 @@ code, kbd, .mono { font-family: var(--font-mono); font-feature-settings: 'zero' 
 .steps h3 { margin-bottom: 8px; }
 .steps p { color: var(--ink-soft); }
 
+/* Gallery */
+.gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.gallery img:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: var(--shadow-md); }
+
 /* Recommendation finder */
 .finder-box { background: var(--card); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px); box-shadow: var(--shadow-md); text-align: center; }
 .finder-box > p { color: var(--ink-soft); margin-top: 10px; }

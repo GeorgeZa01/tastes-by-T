@@ -1,7 +1,8 @@
 import Faqs from '../components/Faqs';
 import OrderBand from '../components/OrderBand';
 import ProductGrid from '../components/ProductGrid';
-import { CATEGORIES } from '../data/categories';
+import Gallery from '../components/Gallery';
+import { CATEGORIES, GALLERY } from '../data/categories';
 import type { Category } from '../types';
 
 export default function CategoryPage({ category: c }: { category: Category }) {
@@ -32,6 +33,8 @@ export default function CategoryPage({ category: c }: { category: Category }) {
         </div>
         <ProductGrid products={c.products} formLink={c.formLink} />
       </section>
+
+      {GALLERY[c.id] && <Gallery photos={GALLERY[c.id]} heading={`Recent ${c.nav.toLowerCase()} we have made`} />}
 
       <section className="section container prose" data-reveal>
         {c.sections.map((s) => (

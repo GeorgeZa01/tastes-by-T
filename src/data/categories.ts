@@ -1,4 +1,4 @@
-import type { Category, Faq } from '../types';
+import type { Category, Faq, Photo } from '../types';
 
 const CAKE_FORM = 'https://forms.gle/Bn3pRZTjHVxfwfiB9';
 const CUPCAKE_FORM = 'https://forms.gle/3E5CP2VPhL6tKwmM9';
@@ -95,7 +95,7 @@ export const CATEGORIES: Category[] = [
     imageAlt: 'Personalised bento cake in its box by Tastes By T',
     products: [
       { id: 2, name: 'Bento Cake', description: 'A trendy mini cake, personalised with your message. A perfect gift.', price: 'R175', fromPrice: 175, image: '/img/bento-cake.webp', alt: 'Bento lunchbox cake' },
-      { id: 3, name: 'Bento Box Cake', description: 'A curated mini-package with a bento cake and treats, perfect for gifting.', price: 'R230', fromPrice: 230, image: '/img/bento-box.webp', alt: 'Bento box cake gift set' },
+      { id: 3, name: 'Bento Box Cake', description: 'A curated mini-package with a bento cake and treats, perfect for gifting.', price: 'R230', fromPrice: 230, image: '/img/g-bento-cupcake-box.webp', alt: 'Bento box cake gift set with a mini cake and cupcakes' },
     ],
   },
   {
@@ -206,10 +206,10 @@ export const CATEGORIES: Category[] = [
     image: '/img/sugar-cookies.webp',
     imageAlt: 'Custom decorated sugar cookies by Tastes By T',
     products: [
-      { id: 6, name: 'Cakesicles', description: 'Cake pop filling moulded like a popsicle, dipped in chocolate.', price: 'From R150', fromPrice: 150, image: '/img/cakesicles.webp', alt: 'Chocolate-dipped cakesicles' },
+      { id: 6, name: 'Cakesicles', description: 'Cake pop filling moulded like a popsicle, dipped in chocolate.', price: 'From R150', fromPrice: 150, image: '/img/g-cakesicles-pastel.webp', alt: 'Pastel cakesicles in gift wrapping' },
       { id: 7, name: 'Truffles', description: 'Rich chocolate ganache balls, elegantly coated.', price: 'From R105', fromPrice: 105, image: '/img/truffles.webp', alt: 'Chocolate truffles' },
       { id: 11, name: 'Chocolate-Covered Oreos', description: 'Decadent Oreos dipped in chocolate and decorated.', price: 'From R95', fromPrice: 95, image: '/img/chocolate-covered-oreos.webp', alt: 'Decorated chocolate-covered Oreos' },
-      { id: 12, name: 'Sugar Cookies', description: 'Custom-designed and decorated sugar cookies.', price: 'From R120', fromPrice: 120, image: '/img/sugar-cookies.webp', alt: 'Custom decorated sugar cookies' },
+      { id: 12, name: 'Sugar Cookies', description: 'Custom-designed and decorated sugar cookies.', price: 'From R120', fromPrice: 120, image: '/img/g-heart-sugar-cookies.webp', alt: 'Heart-shaped sugar cookies with iced messages' },
       { id: 8, name: 'Dessert Cups', description: 'Layered mini desserts in a cup, perfect for any occasion.', price: 'From R90', fromPrice: 90, image: '/img/dessert-cups.webp', alt: 'Layered dessert cups' },
     ],
   },
@@ -234,3 +234,39 @@ export const LEGACY_HASHES: Record<string, string> = {
   'category/party-packs': '/party-packs-cape-town',
   'category/wantmore': '/sweet-treats-cape-town',
 };
+
+// Real Tastes By T bakes (from the bakery's own photo folder), shown as a gallery on each page.
+const g = (file: string, alt: string): Photo => ({ src: `/img/g-${file}.webp`, alt });
+export const GALLERY: Record<string, Photo[]> = {
+  'custom-cakes': [
+    g('flowerpot-cake', 'Flowerpot cake topped with an orange rose'),
+    g('73rd-birthday-cake', 'Hand-drawn 73rd birthday cake'),
+    g('jungle-bento-cake', 'Jungle-themed happy birthday cake'),
+  ],
+  'bento-cakes': [
+    g('blue-bento-cake', 'Blue bento cake with happy birthday piped on top'),
+    g('jungle-bento-cake', 'Jungle-themed personalised bento cake'),
+    g('bento-cupcake-box', 'Bento cake boxed with matching swirl cupcakes'),
+  ],
+  cupcakes: [
+    g('pastel-cupcakes', 'Pastel buttercream cupcakes in purple, peach and blue'),
+    g('jungle-cupcakes', 'Jungle animal cupcakes for a kids party'),
+    g('bow-cupcakes', 'Black and white bow cupcakes'),
+    g('heart-brownies', 'Heart-shaped chocolate brownies with red drizzle'),
+  ],
+  'party-packs': [
+    g('safari-cupcakes', 'Safari animal cupcakes for a kids birthday party'),
+    g('choc-chip-cookies', 'Chocolate chip cookies on a party stand'),
+    g('cakesicles-floral', 'Floral cakesicles wrapped for party guests'),
+  ],
+  'sweet-treats': [
+    g('cakesicles-pastel', 'Pastel cakesicles in gift wrapping'),
+    g('heart-sugar-cookies', 'Heart sugar cookies with iced love notes'),
+    g('cakesicles-floral', 'Floral decorated cakesicles'),
+    g('choc-chip-cookies', 'Chocolate chip cookies on a tiered stand'),
+  ],
+};
+export const HOME_GALLERY: Photo[] = [
+  GALLERY['custom-cakes'][0], GALLERY.cupcakes[0], GALLERY['sweet-treats'][0],
+  GALLERY['bento-cakes'][0], GALLERY['sweet-treats'][1], GALLERY['custom-cakes'][1],
+];
