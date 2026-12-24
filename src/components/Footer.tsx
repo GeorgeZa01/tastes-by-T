@@ -20,6 +20,7 @@ export default function Footer() {
         <div>
           <h2 className="footer-h">Get in touch</h2>
           <p>{SITE.city}, {SITE.region}, South Africa</p>
+          <p><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a></p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
           <p className="socials">
             <a href={SITE.socials.instagram} rel="noopener" target="_blank">Instagram</a>

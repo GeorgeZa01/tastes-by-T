@@ -14,6 +14,12 @@ export interface Photo {
   alt: string;
 }
 
+export interface PriceTable {
+  title: string;
+  head: string[];
+  rows: string[][];
+}
+
 export interface Faq {
   q: string;
   a: string;
@@ -32,6 +38,7 @@ export interface Category {
   intro: string;
   sections: { heading: string; body: string[] }[];
   faqs: Faq[];
+  priceTables?: PriceTable[];
   formLink: string;
   image: string;
   imageAlt: string;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CATEGORIES } from '../data/categories';
+import { waLink } from '../site';
 
 export default function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
@@ -16,7 +17,7 @@ export default function Header({ path }: { path: string }) {
             </a>
           ))}
         </nav>
-        <a className="btn btn-primary btn-sm header-cta" href="/custom-cakes-cape-town#order">
+        <a className="btn btn-primary btn-sm header-cta" href={waLink()} target="_blank" rel="noopener">
           Order now
         </a>
         <button

@@ -7,7 +7,7 @@ import { CATEGORIES, HOME_FAQS, HOME_GALLERY } from '../data/categories';
 
 const STEPS = [
   ['Pick your treat', 'Browse cakes, bento cakes, cupcakes, party packs and treats.'],
-  ['Fill in the form', 'Share your date, flavours, theme and guest count.'],
+  ['Send a WhatsApp', 'Share your date, flavours, theme and guest count.'],
   ['We confirm', 'Tastes By T gets back to you with your price and details.'],
   ['Celebrate', 'Collect or arrange delivery, then enjoy your moment.'],
 ];
@@ -42,7 +42,7 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <h2 id="steps-h">Ordering takes minutes</h2>
-            <p>No account, no app. One short form and your order is on its way.</p>
+            <p>No account, no forms. One WhatsApp message and your order is on its way.</p>
           </div>
           <ol className="steps" data-reveal>
             {STEPS.map(([title, text], i) => (
@@ -59,7 +59,7 @@ export default function Home() {
       <Gallery photos={HOME_GALLERY} heading="Fresh from the Tastes By T kitchen" />
       <Recommendation />
       <Faqs faqs={HOME_FAQS} />
-      <OrderBand formLink={CATEGORIES[0].formLink} label="Order your cake" />
+      <OrderBand formLink={CATEGORIES[0].formLink} />
     </>
   );
 }

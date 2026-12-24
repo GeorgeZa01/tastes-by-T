@@ -4,6 +4,7 @@ import ProductGrid from '../components/ProductGrid';
 import Gallery from '../components/Gallery';
 import { CATEGORIES, GALLERY } from '../data/categories';
 import type { Category } from '../types';
+import { waLink } from '../site';
 
 export default function CategoryPage({ category: c }: { category: Category }) {
   const others = CATEGORIES.filter((o) => o.id !== c.id);
@@ -19,7 +20,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
             <h1>{c.h1}</h1>
             <p className="lead">{c.intro}</p>
             <div className="actions">
-              <a className="btn btn-primary" href={c.formLink} target="_blank" rel="noopener">Start your order</a>
+              <a className="btn btn-primary" href={waLink(c.title)} target="_blank" rel="noopener">Order on WhatsApp</a>
               <a className="btn btn-ghost" href="#menu">See prices</a>
             </div>
           </div>
@@ -31,7 +32,27 @@ export default function CategoryPage({ category: c }: { category: Category }) {
         <div className="section-head">
           <h2 id="prices-h">{c.title} menu &amp; prices</h2>
         </div>
-        <ProductGrid products={c.products} formLink={c.formLink} />
+        <ProductGrid products={c.products} />
+        {c.priceTables && (
+          <div className="price-tables" data-reveal>
+            {c.priceTables.map((t) => (
+              <table key={t.title} className="price-table">
+                <caption>{t.title}</caption>
+                <thead>
+                  <tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {t.rows.map(([name, ...prices]) => (
+                    <tr key={name}>
+                      <th scope="row">{name}</th>
+                      {prices.map((p, i) => <td key={i}>{p}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </div>
+        )}
       </section>
 
       {GALLERY[c.id] && <Gallery photos={GALLERY[c.id]} heading={`Recent ${c.nav.toLowerCase()} we have made`} />}
@@ -56,7 +77,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
         </ul>
       </section>
 
-      <OrderBand formLink={c.formLink} />
+      <OrderBand formLink={c.formLink} item={c.title} />
     </>
   );
 }

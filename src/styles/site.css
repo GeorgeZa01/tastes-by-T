@@ -153,6 +153,16 @@ code, kbd, .mono { font-family: var(--font-mono); font-feature-settings: 'zero' 
 .steps h3 { margin-bottom: 8px; }
 .steps p { color: var(--ink-soft); }
 
+/* Price tables */
+.price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+.price-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; font-variant-numeric: tabular-nums; }
+.price-table caption { text-align: left; font: 700 1.3rem var(--font-display); padding: 0 4px 12px; }
+.price-table th, .price-table td { padding: 12px 18px; text-align: left; border-bottom: 1px solid var(--c-100); }
+.price-table thead th { background: var(--c-100); color: var(--c-700); font-weight: 600; }
+.price-table td { color: var(--c-700); font-weight: 600; white-space: nowrap; }
+.price-table tbody th { font-weight: 500; }
+.price-table tr:last-child > * { border-bottom: 0; }
+
 /* Gallery */
 .gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }

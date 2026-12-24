@@ -1,6 +1,7 @@
 import type { Product } from '../types';
+import { waLink } from '../site';
 
-export default function ProductGrid({ products, formLink }: { products: Product[]; formLink: string }) {
+export default function ProductGrid({ products }: { products: Product[] }) {
   return (
     <ul className="product-grid" data-reveal>
       {products.map((p) => (
@@ -11,7 +12,7 @@ export default function ProductGrid({ products, formLink }: { products: Product[
             <p>{p.description}</p>
             <div className="card-foot">
               <span className="price">{p.price}</span>
-              <a className="btn btn-ghost btn-sm" href={formLink} target="_blank" rel="noopener">
+              <a className="btn btn-ghost btn-sm" href={waLink(p.name)} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}>
                 Order this
               </a>
             </div>

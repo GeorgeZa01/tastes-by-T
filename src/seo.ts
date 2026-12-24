@@ -21,7 +21,7 @@ const bakery = {
   logo: `${SITE.url}/img/logo.webp`,
   image: SITE.ogImage,
   email: SITE.email,
-  priceRange: 'R45 - R300+',
+  priceRange: 'R20 - R600',
   servesCuisine: 'Cakes, cupcakes and desserts',
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'ZA' },
   areaServed: { '@type': 'City', name: SITE.city },
@@ -72,7 +72,7 @@ export const PAGES: PageMeta[] = [
     path: '/',
     title: 'Custom Cakes, Bento Cakes & Treats in Cape Town | Tastes By T',
     description:
-      'Handmade custom cakes, bento cakes, cupcakes, kids party packs and sweet treats in Cape Town. Cakes from R300, bento cakes from R175. Order online in minutes.',
+      'Handmade custom cakes, bento cakes, cupcakes, kids party packs and sweet treats in Cape Town. Cakes from R350, bento cakes R200. Order online in minutes.',
     image: SITE.ogImage,
     jsonLd: [
       bakery,

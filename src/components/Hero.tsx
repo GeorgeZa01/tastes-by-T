@@ -25,14 +25,14 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-h">
       <canvas ref={canvas} className="hero-canvas" aria-hidden="true" />
       {/* Shown only when WebGL is unavailable. */}
-      <img className="hero-fallback" src="/img/custom-cake.webp" alt="" width="575" height="798" aria-hidden="true" />
+      <img className="hero-fallback" src="/img/g-dedication-cake.webp" alt="" width="800" height="900" aria-hidden="true" />
       <div className="container hero-inner">
         <p className="eyebrow">Handmade in Cape Town</p>
         <h1 id="hero-h">
           Custom cakes &amp; sweet treats, <em>made for your moment.</em>
         </h1>
         <p className="lead">
-          Birthday cakes from R300, bento cakes from R175, cupcakes, kids party packs and dessert-table treats, baked to order by Tastes By T.
+          Custom cakes from R350, bento cakes for R200, cupcakes, brownies, cookies and dessert-table treats, baked to order by Tastes By T.
         </p>
         <div className="actions">
           <a className="btn btn-primary" href="/custom-cakes-cape-town">Design your cake</a>
