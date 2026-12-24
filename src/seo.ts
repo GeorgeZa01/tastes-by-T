@@ -21,6 +21,7 @@ const bakery = {
   logo: `${SITE.url}/img/logo.webp`,
   image: SITE.ogImage,
   email: SITE.email,
+  telephone: '+27 79 802 3253',
   priceRange: 'R20 - R600',
   servesCuisine: 'Cakes, cupcakes and desserts',
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'ZA' },
