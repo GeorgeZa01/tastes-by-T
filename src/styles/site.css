@@ -123,6 +123,9 @@ code, kbd, .mono { font-family: var(--font-mono); font-feature-settings: 'zero' 
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-canvas.is-ready { opacity: 1; }
 .hero-inner { padding-block: 64px; }
+.hero-fallback { display: none; position: absolute; right: max(24px, calc((100% - 1180px) / 2)); top: 50%; translate: 0 -50%; width: min(34vw, 420px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); rotate: 3deg; z-index: -1; }
+.hero.no-3d .hero-fallback { display: block; }
+@media (max-width: 900px) { .hero.no-3d .hero-fallback { display: none; } }
 .hero h1 { max-width: 13ch; }
 .hero h1 em { font-style: italic; color: var(--c-600); }
 @media (max-width: 900px) {

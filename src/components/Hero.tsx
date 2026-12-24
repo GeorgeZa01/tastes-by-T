@@ -12,7 +12,7 @@ export default function Hero() {
     const start = () =>
       import('./CakeScene').then(({ mountCakeScene }) => {
         if (!cancelled) dispose = mountCakeScene(el);
-      });
+      }).catch(() => el.closest('.hero')?.classList.add('no-3d'));
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
     idle(start);
     return () => {
@@ -24,6 +24,8 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
       <canvas ref={canvas} className="hero-canvas" aria-hidden="true" />
+      {/* Shown only when WebGL is unavailable. */}
+      <img className="hero-fallback" src="/img/custom-cake.webp" alt="" width="575" height="798" aria-hidden="true" />
       <div className="container hero-inner">
         <p className="eyebrow">Handmade in Cape Town</p>
         <h1 id="hero-h">
