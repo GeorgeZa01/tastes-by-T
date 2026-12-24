@@ -3,30 +3,38 @@ export interface Product {
   name: string;
   description: string;
   price: string;
+  /** Lowest price in rand, for schema.org offers. */
+  fromPrice: number;
   image: string;
+  alt: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
 }
 
 export interface Category {
   id: string;
+  /** URL path, e.g. /custom-cakes-cape-town */
+  path: string;
+  nav: string;
   title: string;
-  imageText: string;
-  description: string;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  eyebrow: string;
+  intro: string;
+  sections: { heading: string; body: string[] }[];
+  faqs: Faq[];
   formLink: string;
   image: string;
+  imageAlt: string;
   products: Product[];
-}
-
-export interface RecommendationRequest {
-  prompt: string;
 }
 
 export interface RecommendationResponse {
   productName: string;
   rationale: string;
-  suggestedCategory: string;
-}
-
-export interface ApiError {
-  message: string;
-  status?: number;
+  path: string;
 }

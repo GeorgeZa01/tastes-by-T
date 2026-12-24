@@ -1,66 +1,33 @@
-import React from 'react';
+import { useState } from 'react';
 import { CATEGORIES } from '../data/categories';
-import './Header.css';
 
-interface HeaderProps {
-  onNavigate: (hash: string) => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-
-  const goTo = (hash: string) => {
-    onNavigate(hash);
-    setIsMenuOpen(false);
-  };
-
+export default function Header({ path }: { path: string }) {
+  const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="header-inner">
-        <button onClick={() => goTo('home')} className="logo-btn">
-          <img src="/assets/tastesbyt-logo.png" alt="Tastes By T" />
-          <span className="logo-text">Tastes By <span>T</span></span>
-        </button>
-
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <button onClick={() => goTo('home')}>Home</button>
-          {CATEGORIES.map((category) => (
-            <button key={category.id} onClick={() => goTo(`category/${category.id}`)}>
-              {category.title}
-            </button>
+        <a href="/" className="logo" aria-label="Tastes By T home">
+          <img src="/img/logo.webp" alt="Tastes By T" width="120" height="66" />
+        </a>
+        <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main navigation">
+          {CATEGORIES.map((c) => (
+            <a key={c.id} href={c.path} aria-current={path === c.path ? 'page' : undefined}>
+              {c.nav}
+            </a>
           ))}
         </nav>
-
-        <button className="nav-order-btn" onClick={() => goTo('category/cakes')}>Order Now</button>
-
+        <a className="btn btn-primary btn-sm header-cta" href="/custom-cakes-cape-town#order">
+          Order now
+        </a>
         <button
           className="menu-toggle"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={isMenuOpen}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          {isMenuOpen ? (
-            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
+          <span aria-hidden="true" />
         </button>
       </div>
-
-      <nav className={`mobile-nav ${isMenuOpen ? 'open' : ''}`} aria-label="Mobile navigation">
-        <button onClick={() => goTo('home')}>Home</button>
-        {CATEGORIES.map((category) => (
-          <button key={category.id} onClick={() => goTo(`category/${category.id}`)}>
-            {category.title}
-          </button>
-        ))}
-      </nav>
     </header>
   );
-};
-
-export default Header;
+}

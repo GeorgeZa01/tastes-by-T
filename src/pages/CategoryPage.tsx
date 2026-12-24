@@ -1,64 +1,59 @@
-import React from 'react';
+import Faqs from '../components/Faqs';
+import OrderBand from '../components/OrderBand';
+import ProductGrid from '../components/ProductGrid';
+import { CATEGORIES } from '../data/categories';
 import type { Category } from '../types';
-import './CategoryPage.css';
 
-interface CategoryPageProps {
-  category?: Category;
-  onNavigate: (hash: string) => void;
-}
-
-const CategoryPage: React.FC<CategoryPageProps> = ({ category, onNavigate }) => {
-  if (!category) {
-    return (
-      <section className="not-found page-fade">
-        <h1>Sweet Spot Not Found</h1>
-        <p>Oops, this collection is not on the menu.</p>
-        <button className="btn-primary" onClick={() => onNavigate('home')}>Return Home</button>
-      </section>
-    );
-  }
-
+export default function CategoryPage({ category: c }: { category: Category }) {
+  const others = CATEGORIES.filter((o) => o.id !== c.id);
   return (
-    <div className="page-fade">
-      <div className="container section-pad-small">
-        <button className="back-link" onClick={() => onNavigate('home')}>Back to all collections</button>
-      </div>
-
-      <section className="category-hero">
-        <div className="eyebrow">Tastes By T</div>
-        <h1>{category.title}</h1>
-        <p>{category.description}</p>
-
-        <div className="order-cta">
-          <a href={category.formLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            Place Your Order Now
-          </a>
-          <p>You will be redirected to our secure Google Form.</p>
+    <>
+      <section className="page-hero">
+        <div className="container page-hero-inner">
+          <div>
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.nav}</span>
+            </nav>
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h1>{c.h1}</h1>
+            <p className="lead">{c.intro}</p>
+            <div className="actions">
+              <a className="btn btn-primary" href={c.formLink} target="_blank" rel="noopener">Start your order</a>
+              <a className="btn btn-ghost" href="#menu">See prices</a>
+            </div>
+          </div>
+          <img className="page-hero-img" src={c.image} alt={c.imageAlt} width="600" height="600" fetchPriority="high" />
         </div>
       </section>
 
-      <section className="container section-pad products-section">
-        <div className="products-grid">
-          {category.products.map((product) => (
-            <article className="product-card" key={product.id}>
-              <img className="product-card__img" src={product.image} alt={product.name} />
-              <div className="product-card__body">
-                <h2 className="product-card__name">{product.name}</h2>
-                <p className="product-card__desc">{product.description}</p>
-                <span className="product-card__price">{product.price}</span>
-              </div>
-            </article>
+      <section id="menu" className="section container" aria-labelledby="prices-h">
+        <div className="section-head">
+          <h2 id="prices-h">{c.title} menu &amp; prices</h2>
+        </div>
+        <ProductGrid products={c.products} formLink={c.formLink} />
+      </section>
+
+      <section className="section container prose" data-reveal>
+        {c.sections.map((s) => (
+          <div key={s.heading}>
+            <h2>{s.heading}</h2>
+            {s.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+          </div>
+        ))}
+      </section>
+
+      <Faqs faqs={c.faqs} />
+
+      <section className="section container" aria-labelledby="more-h">
+        <h2 id="more-h">More from Tastes By T</h2>
+        <ul className="more-links">
+          {others.map((o) => (
+            <li key={o.id}><a href={o.path}>{o.h1}</a></li>
           ))}
-        </div>
-
-        <div className="bottom-order">
-          <a href={category.formLink} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            Place Your Order Now
-          </a>
-        </div>
+        </ul>
       </section>
-    </div>
-  );
-};
 
-export default CategoryPage;
+      <OrderBand formLink={c.formLink} />
+    </>
+  );
+}
