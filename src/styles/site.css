@@ -163,6 +163,40 @@ code, kbd, .mono { font-family: var(--font-mono); font-feature-settings: 'zero' 
 .price-table tbody th { font-weight: 500; }
 .price-table tr:last-child > * { border-bottom: 0; }
 
+/* Tap-to-add prices */
+.price-add { font: inherit; font-weight: 600; color: var(--c-700); background: none; border: 0; padding: 6px 10px; margin: -6px -10px; border-radius: var(--pill); cursor: pointer; white-space: nowrap; transition: background-color 0.2s; }
+.price-add span { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; background: var(--c-100); font-size: 0.95rem; }
+.price-add:hover { background: var(--c-100); }
+.price-add:hover span { background: var(--c-600); color: #fff; }
+
+/* Cart */
+.cart-fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 600 1rem var(--font-body); padding: 14px 20px; border: 0; border-radius: var(--pill); background: var(--c-600); color: #fff; box-shadow: var(--shadow-lg); cursor: pointer; transition: transform 0.3s var(--ease), opacity 0.3s; }
+.cart-fab:not(.has-items) { opacity: 0; pointer-events: none; transform: translateY(16px); }
+.cart-count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--pill); background: #fff; color: var(--c-700); font-variant-numeric: tabular-nums; }
+.cart { margin: 0 0 0 auto; height: 100svh; max-height: 100svh; width: min(440px, 100%); padding: 0; border: 0; background: var(--c-50); color: var(--ink); box-shadow: var(--shadow-lg); }
+.cart::backdrop { background: hsl(var(--hue) 40% 12% / 0.45); backdrop-filter: blur(3px); }
+.cart[open] { animation: cart-in 0.35s var(--ease); }
+@keyframes cart-in { from { transform: translateX(40px); opacity: 0; } }
+.cart-inner { display: flex; flex-direction: column; gap: 16px; padding: 24px; min-height: 100%; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; }
+.cart-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; font-size: 1.6rem; cursor: pointer; box-shadow: var(--shadow-sm); }
+.cart-empty { color: var(--ink-soft); }
+.cart-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.cart-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 14px 16px; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+.cart-list li div:first-child { display: grid; gap: 2px; }
+.cart-list li span { color: var(--ink-soft); font-size: 0.95rem; }
+.qty { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.qty button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--c-200); background: var(--c-50); font-size: 1.1rem; cursor: pointer; color: var(--c-700); }
+.qty span { min-width: 22px; text-align: center; font-weight: 600; }
+.cart-total { color: var(--ink-soft); }
+.cart-total strong { color: var(--c-700); font-size: 1.2rem; }
+.cart-field { display: grid; gap: 6px; font-weight: 600; }
+.cart-field input, .cart-field textarea { font: 400 1rem var(--font-body); padding: 12px 14px; border-radius: var(--radius-sm); border: 2px solid var(--c-200); background: #fff; color: var(--ink); }
+.cart-field input:focus-visible, .cart-field textarea:focus-visible { border-color: var(--c-600); box-shadow: var(--focus); }
+.cart-send { width: 100%; margin-top: 4px; }
+.cart-clear { align-self: center; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; cursor: pointer; font: inherit; padding: 8px; }
+.cart-small { font-size: 0.95rem; color: var(--ink-soft); text-align: center; }
+
 /* Gallery */
 .gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }

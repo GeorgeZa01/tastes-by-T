@@ -1,5 +1,6 @@
 import Header from './components/Header';
 import Footer from './components/Footer';
+import Cart from './components/Cart';
 import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
 import { CATEGORIES } from './data/categories';
@@ -24,6 +25,7 @@ export default function App({ path }: { path: string }) {
         )}
       </main>
       <Footer />
+      <Cart />
     </>
   );
 }

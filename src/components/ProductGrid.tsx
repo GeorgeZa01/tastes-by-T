@@ -1,5 +1,5 @@
 import type { Product } from '../types';
-import { waLink } from '../site';
+import { addItem } from '../cart';
 
 export default function ProductGrid({ products }: { products: Product[] }) {
   return (
@@ -12,9 +12,9 @@ export default function ProductGrid({ products }: { products: Product[] }) {
             <p>{p.description}</p>
             <div className="card-foot">
               <span className="price">{p.price}</span>
-              <a className="btn btn-ghost btn-sm" href={waLink(p.name)} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}>
-                Order this
-              </a>
+              <button className="btn btn-ghost btn-sm" onClick={() => addItem(p.name, p.price)} aria-label={`Add ${p.name} to your order`}>
+                Add to order
+              </button>
             </div>
           </div>
         </li>

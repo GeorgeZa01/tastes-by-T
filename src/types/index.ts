@@ -16,6 +16,8 @@ export interface Photo {
 
 export interface PriceTable {
   title: string;
+  /** Word added to a row name in the order, e.g. Vanilla + cupcakes. */
+  unit?: string;
   head: string[];
   rows: string[][];
 }

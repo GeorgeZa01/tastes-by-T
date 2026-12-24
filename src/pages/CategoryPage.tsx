@@ -5,6 +5,7 @@ import Gallery from '../components/Gallery';
 import { CATEGORIES, GALLERY } from '../data/categories';
 import type { Category } from '../types';
 import { waLink } from '../site';
+import { addItem } from '../cart';
 
 export default function CategoryPage({ category: c }: { category: Category }) {
   const others = CATEGORIES.filter((o) => o.id !== c.id);
@@ -31,6 +32,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
       <section id="menu" className="section container" aria-labelledby="prices-h">
         <div className="section-head">
           <h2 id="prices-h">{c.title} menu &amp; prices</h2>
+          <p>Tap any price to add it to your order, then send the whole order on WhatsApp.</p>
         </div>
         <ProductGrid products={c.products} />
         {c.priceTables && (
@@ -45,7 +47,18 @@ export default function CategoryPage({ category: c }: { category: Category }) {
                   {t.rows.map(([name, ...prices]) => (
                     <tr key={name}>
                       <th scope="row">{name}</th>
-                      {prices.map((p, i) => <td key={i}>{p}</td>)}
+                      {prices.map((p, i) => {
+                        const size = t.head[i + 1];
+                        const item = t.unit ? `${name} ${t.unit}` : name;
+                        const label = size === 'Price' ? item : `${item}, box of ${size}`;
+                        return (
+                          <td key={i}>
+                            <button className="price-add" onClick={() => addItem(label, p)} aria-label={`Add ${label}, ${p}, to your order`}>
+                              {p} <span aria-hidden="true">+</span>
+                            </button>
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>

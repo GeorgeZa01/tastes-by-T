@@ -45,11 +45,13 @@ export const CATEGORIES: Category[] = [
     priceTables: [
       {
         title: 'Basic cakes',
+        unit: 'cake',
         head: ['Flavour', 'Price'],
         rows: [['Vanilla', 'From R350'], ['Chocolate', 'From R400'], ['Fun Fetti', 'From R400'], ['Red Velvet', 'From R450']],
       },
       {
         title: 'Specialty cakes',
+        unit: 'cake',
         head: ['Flavour', 'Price'],
         rows: [['Milktart', 'From R450'], ['Pink Velvet', 'From R450'], ['Blue Velvet', 'From R450'], ['Biscoff', 'From R450'], ['Lemon Poppy', 'From R500'], ['Carrot', 'From R500'], ['Rainbow', 'From R600']],
       },
@@ -137,6 +139,7 @@ export const CATEGORIES: Category[] = [
     priceTables: [
       {
         title: 'Cupcakes',
+        unit: 'cupcakes',
         head: ['Flavour', '6', '12', '24'],
         rows: [
           ['Vanilla', 'R115', 'R200', 'R385'],
@@ -151,6 +154,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: 'Brownies',
+        unit: 'brownies',
         head: ['Flavour', '9', '18', '27'],
         rows: [
           ['Classic', 'R130', 'R250', 'R350'],
@@ -241,7 +245,7 @@ export const CATEGORIES: Category[] = [
     ],
     priceTables: [
       {
-        title: 'Sets of 6, 12 or 24',
+        title: 'Treats in sets of 6, 12 or 24',
         head: ['Treat', '6', '12', '24'],
         rows: [
           ['Cakesicles', 'R175', 'R300', 'R500'],
@@ -268,6 +272,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         title: 'Cake cups',
+        unit: 'cake cup',
         head: ['Flavour', 'Price'],
         rows: [['Vanilla', 'R65'], ['Chocolate', 'R70'], ['Fun Fetti', 'R70'], ['Red Velvet', 'R80'], ['Biscoff', 'R80']],
       },
