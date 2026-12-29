@@ -83,7 +83,7 @@ export default function Cart() {
                   aria-describedby="cart-date-hint"
                 />
                 <span id="cart-date-hint" className={`cart-hint ${tried && !dateOk ? 'is-error' : ''}`} role={tried && !dateOk ? 'alert' : undefined}>
-                  {tried && !dateOk ? `Pick ${formatDay(minDate)} or later. ` : ''}Orders need {LEAD_DAYS} days’ notice, so the earliest date is {formatDay(minDate)}.
+                  {tried && !dateOk ? `Please pick ${formatDay(minDate)} or later. Orders need ${LEAD_DAYS} days’ notice.` : `Orders need ${LEAD_DAYS} days’ notice, so the earliest date is ${formatDay(minDate)}.`}
                 </span>
               </label>
               <label className="cart-field">
@@ -103,4 +103,4 @@ export default function Cart() {
 }
 
 const formatDay = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
