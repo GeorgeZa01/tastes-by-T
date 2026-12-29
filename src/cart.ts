@@ -53,6 +53,15 @@ export const useCart = () =>
     () => EMPTY,
   );
 
+// Orders need a week's notice: earliest date is today in Cape Town + 7 days, as YYYY-MM-DD.
+export const LEAD_DAYS = 7;
+export const earliestOrderDate = (now = new Date()) => {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(now);
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + LEAD_DAYS);
+  return d.toISOString().slice(0, 10);
+};
+
 export const orderMessage = (list: CartItem[], date: string, notes: string) => {
   const fixed = list.filter((i) => !i.quoted).reduce((s, i) => s + i.price * i.qty, 0);
   const lines = list.map(

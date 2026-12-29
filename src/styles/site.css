@@ -193,6 +193,9 @@ code, kbd, .mono { font-family: var(--font-mono); font-feature-settings: 'zero' 
 .cart-field { display: grid; gap: 6px; font-weight: 600; }
 .cart-field input, .cart-field textarea { font: 400 1rem var(--font-body); padding: 12px 14px; border-radius: var(--radius-sm); border: 2px solid var(--c-200); background: #fff; color: var(--ink); }
 .cart-field input:focus-visible, .cart-field textarea:focus-visible { border-color: var(--c-600); box-shadow: var(--focus); }
+.cart-hint { font-weight: 400; font-size: 0.95rem; color: var(--ink-soft); }
+.cart-hint.is-error { color: var(--c-700); font-weight: 600; }
+.cart-field input[aria-invalid="true"] { border-color: var(--c-600); }
 .cart-send { width: 100%; margin-top: 4px; }
 .cart-clear { align-self: center; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; cursor: pointer; font: inherit; padding: 8px; }
 .cart-small { font-size: 0.95rem; color: var(--ink-soft); text-align: center; }

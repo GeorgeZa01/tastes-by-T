@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { clearCart, orderMessage, setQty, useCart } from '../cart';
+import { clearCart, earliestOrderDate, LEAD_DAYS, orderMessage, setQty, useCart } from '../cart';
 import { SITE } from '../site';
 
 export default function Cart() {
@@ -10,6 +10,9 @@ export default function Cart() {
   const count = items.reduce((s, i) => s + i.qty, 0);
   const fixed = items.filter((i) => !i.quoted).reduce((s, i) => s + i.price * i.qty, 0);
   const quoted = items.some((i) => i.quoted);
+  const minDate = earliestOrderDate();
+  const dateOk = date >= minDate; // ISO dates compare as strings; empty fails too
+  const [tried, setTried] = useState(false);
 
   // Small pulse on the cart button whenever something is added.
   const fab = useRef<HTMLButtonElement>(null);
@@ -18,6 +21,8 @@ export default function Cart() {
   }, [count]);
 
   const send = () => {
+    setTried(true);
+    if (!dateOk) return document.getElementById('cart-date')?.focus();
     const text = orderMessage(items, date, notes);
     window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
@@ -67,7 +72,19 @@ export default function Cart() {
 
               <label className="cart-field">
                 Date you need it
-                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                <input
+                  id="cart-date"
+                  type="date"
+                  min={minDate}
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  aria-invalid={tried && !dateOk}
+                  aria-describedby="cart-date-hint"
+                />
+                <span id="cart-date-hint" className={`cart-hint ${tried && !dateOk ? 'is-error' : ''}`} role={tried && !dateOk ? 'alert' : undefined}>
+                  {tried && !dateOk ? `Pick ${formatDay(minDate)} or later. ` : ''}Orders need {LEAD_DAYS} days’ notice, so the earliest date is {formatDay(minDate)}.
+                </span>
               </label>
               <label className="cart-field">
                 Theme, colours, names or allergies
@@ -84,3 +101,6 @@ export default function Cart() {
     </>
   );
 }
+
+const formatDay = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
