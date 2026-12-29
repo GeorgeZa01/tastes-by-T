@@ -1,17 +1,11 @@
 import type { Category, Faq, Photo } from '../types';
 
-const CAKE_FORM = 'https://forms.gle/Bn3pRZTjHVxfwfiB9';
-const CUPCAKE_FORM = 'https://forms.gle/3E5CP2VPhL6tKwmM9';
-// shortcut: party packs share the cake form on the live site too; swap if Tastes By T has a separate one.
-const PARTY_PACK_FORM = CAKE_FORM;
-const TREATS_FORM = 'https://forms.gle/pWNSnqjbX9Pe5SGXA';
-
 // Prices: Tastes By T "2026 Menu + Price list" Instagram post (Jan 5, 2026). Party packs are not on that list.
 const EXTRAS = 'Themes and decorations are at an additional charge.';
 
 const ORDER_FAQ: Faq = {
   q: 'How do I order from Tastes By T?',
-  a: 'Tap an Order on WhatsApp button and send Tastes By T your date, flavours and design ideas. You will get a reply to confirm your order, price and collection or delivery in Cape Town. An order form is also available if you prefer.',
+  a: 'Tap an Order on WhatsApp button and send Tastes By T your date, flavours and design ideas. You will get a reply to confirm your order, price and collection or delivery in Cape Town. Orders need 7 days’ notice.',
 };
 
 export const CATEGORIES: Category[] = [
@@ -67,7 +61,6 @@ export const CATEGORIES: Category[] = [
         a: 'Heart, letter, number, round and square cakes, in sizes from a bento or lunchbox cake up to 1 to 3 tiers and up to 7 layers.',
       },
     ],
-    formLink: CAKE_FORM,
     image: '/img/g-dedication-cake.webp',
     imageAlt: 'White baby dedication cake with gold lettering and daisies by Tastes By T, Cape Town',
     products: [
@@ -107,7 +100,6 @@ export const CATEGORIES: Category[] = [
         a: 'A lunchbox cake is another name for a bento cake: a small personalised cake that comes in its own takeaway-style box, sized for one or two people.',
       },
     ],
-    formLink: CAKE_FORM,
     image: '/img/bento-cake.webp',
     imageAlt: 'Personalised bento cake in its box by Tastes By T',
     products: [
@@ -175,7 +167,6 @@ export const CATEGORIES: Category[] = [
         a: 'Tastes By T vanilla cupcakes are R115 for 6, R200 for 12 and R385 for 24. Other flavours run up to R150 for 6. Brownies start at R130 for 9, and a brownie slab is R180.',
       },
     ],
-    formLink: CUPCAKE_FORM,
     image: '/img/g-marshmallow-cupcakes.webp',
     imageAlt: 'Vanilla cupcakes with marshmallows and sprinkles by Tastes By T, Cape Town',
     products: [
@@ -212,7 +203,6 @@ export const CATEGORIES: Category[] = [
         a: 'Tastes By T party packs cost R45 (Classic Pack), R55 (Mini Magic Pack), R65 (Birthday Buzz Box) and R80 (Super Celebration Box) each.',
       },
     ],
-    formLink: PARTY_PACK_FORM,
     image: '/img/cupcake-box.webp',
     imageAlt: 'Kids party treat box with cupcakes by Tastes By T',
     products: [
@@ -288,7 +278,6 @@ export const CATEGORIES: Category[] = [
         a: 'Cakesicles are R175 for 6, R300 for 12 and R500 for 24.',
       },
     ],
-    formLink: TREATS_FORM,
     image: '/img/g-rainbow-sugar-cookies.webp',
     imageAlt: 'Rainbow sugar cookies individually wrapped by Tastes By T',
     products: [

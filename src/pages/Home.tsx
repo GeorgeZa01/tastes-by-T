@@ -59,7 +59,7 @@ export default function Home() {
       <Gallery photos={HOME_GALLERY} heading="Fresh from the Tastes By T kitchen" />
       <Recommendation />
       <Faqs faqs={HOME_FAQS} />
-      <OrderBand formLink={CATEGORIES[0].formLink} />
+      <OrderBand />
     </>
   );
 }

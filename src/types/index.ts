@@ -41,7 +41,6 @@ export interface Category {
   sections: { heading: string; body: string[] }[];
   faqs: Faq[];
   priceTables?: PriceTable[];
-  formLink: string;
   image: string;
   imageAlt: string;
   products: Product[];

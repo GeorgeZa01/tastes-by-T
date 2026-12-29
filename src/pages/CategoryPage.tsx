@@ -90,7 +90,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
         </ul>
       </section>
 
-      <OrderBand formLink={c.formLink} item={c.title} />
+      <OrderBand item={c.title} />
     </>
   );
 }
