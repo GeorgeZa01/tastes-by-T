@@ -13,6 +13,7 @@ export default function Cart() {
   const minDate = earliestOrderDate();
   const dateOk = date >= minDate; // ISO dates compare as strings; empty fails too
   const [tried, setTried] = useState(false);
+  const showError = (tried || date !== '') && !dateOk;
 
   // Small pulse on the cart button whenever something is added.
   const fab = useRef<HTMLButtonElement>(null);
@@ -20,11 +21,14 @@ export default function Cart() {
     if (count) fab.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' });
   }, [count]);
 
-  const send = () => {
+  // A real link, not window.open: in-app browsers (Instagram, Facebook) and some phones block popups.
+  const waHref = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(orderMessage(items, date, notes))}`;
+  const send = (e: React.MouseEvent) => {
+    if (dateOk) return;
+    e.preventDefault();
     setTried(true);
-    if (!dateOk) return document.getElementById('cart-date')?.focus();
-    const text = orderMessage(items, date, notes);
-    window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    // Scroll the message into view instead of focusing the date box: on phones the picker or keyboard would cover it.
+    document.getElementById('cart-date-hint')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   };
 
   return (
@@ -79,11 +83,11 @@ export default function Cart() {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  aria-invalid={tried && !dateOk}
+                  aria-invalid={showError}
                   aria-describedby="cart-date-hint"
                 />
-                <span id="cart-date-hint" className={`cart-hint ${tried && !dateOk ? 'is-error' : ''}`} role={tried && !dateOk ? 'alert' : undefined}>
-                  {tried && !dateOk ? `Please pick ${formatDay(minDate)} or later. Orders need ${LEAD_DAYS} days’ notice.` : `Orders need ${LEAD_DAYS} days’ notice, so the earliest date is ${formatDay(minDate)}.`}
+                <span id="cart-date-hint" className={`cart-hint ${showError ? 'is-error' : ''}`} role={showError ? 'alert' : undefined}>
+                  {showError ? `Please pick ${formatDay(minDate)} or later. Orders need ${LEAD_DAYS} days’ notice.` : `Orders need ${LEAD_DAYS} days’ notice, so the earliest date is ${formatDay(minDate)}.`}
                 </span>
               </label>
               <label className="cart-field">
@@ -91,7 +95,7 @@ export default function Cart() {
                 <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Pink unicorn theme, “Happy 5th Mia”" />
               </label>
 
-              <button className="btn btn-primary cart-send" onClick={send}>Send order on WhatsApp</button>
+              <a className="btn btn-primary cart-send" href={waHref} target="_blank" rel="noopener" onClick={send}>Send order on WhatsApp</a>
               <button className="cart-clear" onClick={clearCart}>Clear order</button>
               <p className="cart-small">Nothing is paid here. Tastes By T replies on WhatsApp to confirm your price and collection or delivery.</p>
             </>
